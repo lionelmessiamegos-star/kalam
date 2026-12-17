@@ -43,6 +43,9 @@ export function resolveDatabasePath(path?: string): string {
   const raw = (path ?? process.env.DATABASE_PATH ?? "").trim();
   if (raw === ":memory:") return raw;
   if (raw) return resolve(raw);
+  // على Vercel مجلد المشروع للقراءة بس؛ القاعدة التجريبية تروح /tmp
+  // (بتتصفر مع كل نسخة جديدة — للتجربة بس، مش إنتاج).
+  if (process.env.VERCEL) return "/tmp/kalam.db";
   return join(process.cwd(), "data", "kalam.db");
 }
 
