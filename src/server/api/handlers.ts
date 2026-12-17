@@ -1,5 +1,6 @@
 import { createSession, revokeSession } from "../auth/sessions";
 import { authenticateUser, createUser, type User } from "../auth/users";
+import { isAdminEmail, promoteAdminIfListed } from "../auth/admin-emails";
 import type { UsageKind, UsageStatus } from "../limits/config";
 import { assertWithinLimit, recordUsage } from "../limits/usage";
 import {
@@ -271,7 +272,14 @@ export const handleRegister = wrap(async (request, context) => {
   if (limited) throw rateLimited(limited.retryAfterSeconds);
   const user = await createUser(
     context.db,
-    { email, password, displayName: displayName ?? null },
+    {
+      email,
+      password,
+      displayName: displayName ?? null,
+      // Bootstrap الأدمن: إيميل في ADMIN_EMAILS (بيئة السيرفر بس)
+      // بيبدأ admin على طول. العميل ما يقدرش يبعت role أصلًا.
+      role: isAdminEmail(email, context.adminEmails) ? "admin" : "user",
+    },
     { now: context.now, hashParams: context.hashParams },
   );
   return sessionResponse(context, user, 201);
@@ -294,10 +302,16 @@ export const handleLogin = wrap(async (request, context) => {
     context.now().getTime(),
   );
   if (limited) throw rateLimited(limited.retryAfterSeconds);
-  const user = await authenticateUser(context.db, email, password, {
+  const authenticated = await authenticateUser(context.db, email, password, {
     now: context.now,
     hashParams: context.hashParams,
   });
+  // حساب موجود قبل ما إيميله يتحط في ADMIN_EMAILS بيترقّى عند الدخول.
+  const user = authenticated
+    ? promoteAdminIfListed(context.db, authenticated, context.adminEmails, {
+        now: context.now,
+      })
+    : null;
   if (!user) {
     context.authRateLimiter.recordLoginFailure(
       request,

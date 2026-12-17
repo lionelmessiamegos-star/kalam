@@ -1,6 +1,10 @@
 import type { PasswordParams } from "../auth/password";
 import { validateSession } from "../auth/sessions";
 import type { User } from "../auth/users";
+import {
+  adminEmailsFromEnv,
+  parseAdminEmails,
+} from "../auth/admin-emails";
 import { getDatabase, type KalamDatabase } from "../db/database";
 import {
   getLimitsConfig,
@@ -65,6 +69,8 @@ export interface ApiContextOptions {
   trustProxy?: boolean;
   /** مفتاح تشفير BYOK (للاختبارات). الافتراضي BYOK_ENCRYPTION_KEY. */
   byokEncryptionKey?: Buffer | null;
+  /** إيميلات الأدمن التلقائي (للاختبارات). الافتراضي ADMIN_EMAILS. */
+  adminEmails?: string | readonly string[];
 }
 
 export interface ApiContext {
@@ -76,6 +82,8 @@ export interface ApiContext {
   now(): Date;
   /** مفتاح تشفير مفاتيح BYOK، أو null لو السيرفر مش مجهّز. */
   readonly byokEncryptionKey: Buffer | null;
+  /** إيميلات بتترقّى admin عند التسجيل/الدخول (ADMIN_EMAILS). */
+  readonly adminEmails: ReadonlySet<string>;
   /**
    * خط الكتابة الموصّل؛ بيتبني أول مرة بس ويتخزّن بعدها.
    * لو المستخدم حاطط مفتاح Gemini (BYOK) بياخد خط بمفتاحه وموديله،
@@ -98,6 +106,10 @@ export function createApiContext(options: ApiContextOptions = {}): ApiContext {
     options.byokEncryptionKey !== undefined
       ? options.byokEncryptionKey
       : encryptionKeyFromEnv();
+  const adminEmails =
+    options.adminEmails !== undefined
+      ? parseAdminEmails(options.adminEmails)
+      : adminEmailsFromEnv();
   let pipeline: Promise<WiredPipeline> | undefined;
   const userPipelines = new Map<string, Promise<WiredPipeline>>();
 
@@ -115,6 +127,7 @@ export function createApiContext(options: ApiContextOptions = {}): ApiContext {
     db,
     limits,
     byokEncryptionKey,
+    adminEmails,
     hashParams: options.hashParams,
     authRateLimiter: new AuthRateLimiter(options.authRateLimits, {
       trustProxy: options.trustProxy,
