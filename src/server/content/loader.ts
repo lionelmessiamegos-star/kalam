@@ -476,6 +476,20 @@ export function createContentLoader(options: ContentLoaderOptions = {}) {
     loadDialect: (id: string, loadOptions: LoadOptions = {}) =>
       loadStructured("dialects", id, "لهجة", toDialectMeta, loadOptions),
 
+    /** معجم موسع اختياري `_ <id>-lexicon.md`؛ null لو مش موجود. */
+    async loadLexicon(id: string): Promise<readonly Section[] | null> {
+      assertId(id, "لهجة");
+      const file = join(root, "dialects", `_${id}-lexicon.md`);
+      try {
+        return await cached<readonly Section[]>(file, (raw) =>
+          parseSections(stripComments(normalize(raw), file), file),
+        );
+      } catch (error) {
+        if (error instanceof ContentError && error.message.startsWith("الملف مش موجود")) return null;
+        throw error;
+      }
+    },
+
     loadFormat: (id: string, loadOptions: LoadOptions = {}) =>
       loadStructured("formats", id, "نوع", toFormatMeta, loadOptions),
 

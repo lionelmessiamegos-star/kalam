@@ -31,6 +31,7 @@ import {
   type FormatMeta,
   type LoadedDocument,
   type OptionItem,
+  type Section,
 } from "../content/loader";
 import {
   buildUnderstandMessages,
@@ -151,6 +152,42 @@ function estimateTokens(text: string): number {
   return Math.max(1, Math.ceil(text.length / 4));
 }
 
+
+function normalizeArabic(text: string): string {
+  return text.toLowerCase().replace(/[\u064b-\u0652\u0640]/g, "").replace(/[إأآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي");
+}
+function tokens(text: string): Set<string> {
+  return new Set(normalizeArabic(text).split(/[^\p{L}\p{N}]+/u).filter(w=>w.length>2));
+}
+/** يختار صفوف معجم مناسبة للسياق بدل إرسال المعجم كله في كل خطوة. */
+export function selectLexiconRows(sections: readonly Section[] | null, wanted: readonly string[], context = "", limit = 40): string {
+  if (!sections) return "";
+  const ctx = tokens(context);
+  const rows: {title:string;line:string;score:number;index:number}[] = [];
+  let index=0;
+  for (const section of sections) {
+    if (!wanted.includes(section.title)) continue;
+    for (const line of section.body.split("\n")) {
+      if (!line.startsWith("|") || line.includes("---")) continue;
+      const cells=line.split("|").map(c=>c.trim()).filter(Boolean);
+      if (!cells.length || ["الكلمة","التعبير","الفئة العمرية"].includes(cells[0]!)) continue;
+      const rowTokens=tokens(line);
+      let score=0; for (const w of rowTokens) if(ctx.has(w)) score++;
+      if (ctx.has(normalizeArabic(cells[0]!).split(/\s+/)[0]!)) score+=5;
+      rows.push({title:section.title,line,score,index:index++});
+    }
+  }
+  let picked=rows.filter(r=>r.score>0).sort((a,b)=>b.score-a.score||a.index-b.index).slice(0,limit);
+  if (picked.length<12) {
+    const step=Math.max(1,Math.floor(rows.length/30));
+    for(let i=0;i<rows.length&&picked.length<30;i+=step) if(!picked.includes(rows[i]!)) picked.push(rows[i]!);
+  }
+  picked=picked.sort((a,b)=>a.index-b.index);
+  const byTitle=new Map<string,string[]>();
+  for(const r of picked){const a=byTitle.get(r.title)??[];a.push(r.line);byTitle.set(r.title,a);}
+  return [...byTitle].map(([title,lines])=>`### معجم موسع مختار — ${title}\n\n${lines.join("\n")}`).join("\n\n");
+}
+
 /**
  * بيحمّل المحتوى ويبني PipelineDeps جاهزة لـrunPipeline/runLineAlternatives/runRevise.
  * أي محتوى ناقص أو خيار من غير ملف مقابل بيرمي خطأ وقت التوصيل، مش في نص الطلب.
@@ -170,7 +207,7 @@ export async function createPipelineWiring(
   const options = await loader.loadOptions();
   const promptNames = [...new Set(Object.values(PROMPT_FOR_STEP))] as PromptName[];
 
-  const [principles, promptTexts, formatDocs, dialectDocs] = await Promise.all([
+  const [principles, promptTexts, formatDocs, dialectDocs, lexicons] = await Promise.all([
     loader.loadPrompt("00-principles"),
     Promise.all(promptNames.map(async (name) => [name, await loader.loadPrompt(name)] as const)),
     Promise.all(
@@ -183,11 +220,13 @@ export async function createPipelineWiring(
         loader.loadDialect(item.id, { sections: DIALECT_SECTION_TITLES }),
       ),
     ),
+    Promise.all(options.dialects.map(async (item) => [item.id, await loader.loadLexicon(item.id)] as const)),
   ]);
 
   const prompts = new Map<PromptName, string>(promptTexts);
   const formats = new Map(formatDocs.map((doc) => [doc.id, doc]));
   const dialects = new Map(dialectDocs.map((doc) => [doc.id, doc]));
+  const lexiconByDialect = new Map(lexicons);
 
   // أسماء options.json لازم تطابق frontmatter الملفات، وإلا الواجهة هتعرض
   // اسم والموديل هيشوف اسم تاني.
@@ -225,10 +264,12 @@ export async function createPipelineWiring(
       if (!doc) throw new PromptError(`النوع غير معروف: ${formatId}`);
       return renderSections(doc, sections, "ملف النوع");
     },
-    dialectSections: (dialectId, sections) => {
+    dialectSections: (dialectId, sections, context = "") => {
       const doc = dialects.get(dialectId);
       if (!doc) throw new PromptError(`اللهجة غير معروفة: ${dialectId}`);
-      return renderSections(doc, sections, "دليل اللهجة");
+      const base = renderSections(doc, sections, "دليل اللهجة");
+      const extra = selectLexiconRows(lexiconByDialect.get(dialectId) ?? null, sections, context);
+      return extra ? `${base}\n\n${extra}` : base;
     },
     optionLists: () => optionLists,
     revisionInstruction: (id) => revisions.get(id),

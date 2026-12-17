@@ -90,3 +90,12 @@ describe("pipeline wiring (real content, mock provider)", () => {
     expect(revised.text).toContain("وضع تجريبي");
   });
 });
+
+describe("معجم المصرية الموسع", () => {
+  it("بيختار مفردات مناسبة من المسودة الجديدة من غير ما يبعت المعجم كله", async () => {
+    const wiring = await createPipelineWiring({ env: {} });
+    const text = wiring.source.dialectSections("egyptian", ["المفردات الأساسية"], "أغنية عن حرامي سرق قلبي وغرام");
+    expect(text).toContain("حرامي");
+    expect(text.length).toBeLessThan(20000);
+  });
+});

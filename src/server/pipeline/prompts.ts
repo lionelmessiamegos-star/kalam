@@ -80,7 +80,7 @@ export interface PromptSource {
   /** نص أقسام من ملف النوع (بعناوينها) بالترتيب المطلوب. */
   formatSections(formatId: string, sections: readonly string[]): string;
   /** نص أقسام من دليل اللهجة (بعناوينها) بالترتيب المطلوب. */
-  dialectSections(dialectId: string, sections: readonly string[]): string;
+  dialectSections(dialectId: string, sections: readonly string[], context?: string): string;
   optionLists(): OptionLists;
   /** جملة توجيه الزر الجاهز، أو undefined لو المعرّف مش موجود. */
   revisionInstruction(id: string): string | undefined;
@@ -237,10 +237,11 @@ function guideBlocks(
   step: GuidedStep,
   formatId: string,
   dialectId: string,
+  context = "",
 ): string[] {
   return [
     block(SECTION.genre, src.formatSections(formatId, FORMAT_PARTS[step])),
-    block(SECTION.dialect, src.dialectSections(dialectId, DIALECT_PARTS[step])),
+    block(SECTION.dialect, src.dialectSections(dialectId, DIALECT_PARTS[step], context)),
   ];
 }
 
@@ -406,7 +407,7 @@ export function buildDraftMessages(
 ): PromptMessages {
   const l = src.optionLists();
   const user = [
-    ...guideBlocks(src, "draft", brief.format, brief.dialect),
+    ...guideBlocks(src, "draft", brief.format, brief.dialect, `${req.text} ${brief.topic} ${brief.facts.join(" ")} ${brief.angles.map(a=>a.title+" "+a.idea).join(" ")}`),
     block(SECTION.brief, renderBrief(brief, l)),
     block(SECTION.angles, renderAngles(brief.angles)),
     block(SECTION.request, requestBody(req)),
@@ -429,7 +430,7 @@ export function buildCritiqueMessages(
   if (drafts.length === 0) throw new PromptError("مفيش مسودات للتقييم");
   const l = src.optionLists();
   const user = [
-    ...guideBlocks(src, "critique", brief.format, brief.dialect),
+    ...guideBlocks(src, "critique", brief.format, brief.dialect, `${req.text} ${brief.topic} ${drafts.map(d=>d.text).join(" ")}`),
     block(SECTION.brief, renderBrief(brief, l)),
     block(SECTION.drafts, drafts.map(renderDraft).join("\n\n")),
     block(SECTION.request, requestBody(req)),
@@ -460,7 +461,7 @@ export function buildRewriteMessages(
     return renderCritique(c);
   });
   const user = [
-    ...guideBlocks(src, "rewrite", brief.format, brief.dialect),
+    ...guideBlocks(src, "rewrite", brief.format, brief.dialect, `${req.text} ${brief.topic} ${drafts.map(d=>d.text).join(" ")}`),
     block(SECTION.brief, renderBrief(brief, l)),
     block(SECTION.selected, selected.map(renderDraft).join("\n\n")),
     block(SECTION.critique, reports.join("\n\n")),
@@ -499,7 +500,7 @@ export function buildLineAlternativesMessages(
   if (req.fullText.trim() === "") throw new PromptError("النسخة الكاملة فاضية");
   const l = src.optionLists();
   const user = [
-    ...guideBlocks(src, "line_alternatives", req.format, req.dialect),
+    ...guideBlocks(src, "line_alternatives", req.format, req.dialect, `${req.fullText} ${req.line}`),
     block(SECTION.work, renderWork(l, req)),
     block(SECTION.fullText, fenced(req.fullText)),
     block(SECTION.line, fenced(req.line)),
@@ -537,7 +538,7 @@ export function buildReviseMessages(
   ].join("\n");
   const l = src.optionLists();
   const user = [
-    ...guideBlocks(src, "revise", req.format, req.dialect),
+    ...guideBlocks(src, "revise", req.format, req.dialect, `${req.text} ${req.instruction.kind === "free" ? req.instruction.text : req.instruction.id}`),
     block(SECTION.work, renderWork(l, req)),
     block(SECTION.current, current),
     block(SECTION.revision, instruction),
