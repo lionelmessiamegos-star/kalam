@@ -1,0 +1,159 @@
+/*
+ * توكنز تصميم «كلام» — المصدر الوحيد للألوان والمسافات والخطوط.
+ * فاتح افتراضيًا، وداكن بـ[data-theme="dark"] أو تفضيل النظام.
+ * ممنوع ألوان صريحة بره الملف ده.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* ألوان فاتحة: ورقي هادي وحبر غامق ولمسة حبر بنفسجي */
+  --bg: #faf7f2;
+  --bg-subtle: #f3eee5;
+  --surface: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-muted: #f6f1e8;
+  --ink: #211d19;
+  --ink-soft: #4c453d;
+  --ink-muted: #7a7164;
+  --line: #e6ddcf;
+  --line-strong: #d4c7ae;
+  --accent: #5b3a8e;
+  --accent-strong: #4a2d75;
+  --accent-soft: #efe8f8;
+  --on-accent: #ffffff;
+  --gold: #b07d2b;
+  --gold-soft: #f7ecd4;
+  --success: #1e7a4f;
+  --success-soft: #e2f2e8;
+  --warning: #9a6206;
+  --warning-soft: #fbf0d7;
+  --danger: #b3261e;
+  --danger-soft: #fbe9e7;
+  --focus: #7c53b8;
+  --shadow: 0 1px 2px rgb(33 29 25 / 0.05), 0 8px 24px rgb(33 29 25 / 0.06);
+  --shadow-lg: 0 2px 4px rgb(33 29 25 / 0.06), 0 16px 40px rgb(33 29 25 / 0.12);
+  --scrim: rgb(24 19 14 / 0.45);
+
+  /* خطوط: واجهة Plex، ونصوص إبداعية Naskh */
+  --font-ui: var(--font-plex), "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-text: var(--font-naskh), "Noto Naskh Arabic", serif;
+
+  /* مقاسات خط (كبيرة ومريحة للموبايل) */
+  --text-xs: 0.8125rem;
+  --text-sm: 0.9375rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 1.875rem;
+  --text-3xl: 2.375rem;
+  --leading-tight: 1.35;
+  --leading-normal: 1.7;
+  --leading-text: 2;
+
+  /* مسافات */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* زوايا وحدود */
+  --radius-sm: 0.625rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.25rem;
+  --radius-full: 999px;
+  --border: 1px solid var(--line);
+
+  /* تخطيط */
+  --page-max: 72rem;
+  --reading-max: 44rem;
+  --tap-min: 2.75rem; /* 44px أقل هدف لمس */
+  --header-height: 4rem;
+
+  /* حركة */
+  --duration-fast: 140ms;
+  --duration-normal: 240ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* طبقات */
+  --z-header: 40;
+  --z-sheet: 60;
+  --z-toast: 80;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #171410;
+  --bg-subtle: #1e1a15;
+  --surface: #221e18;
+  --surface-raised: #29241d;
+  --surface-muted: #262119;
+  --ink: #f2ecdf;
+  --ink-soft: #d8cfbc;
+  --ink-muted: #a79b86;
+  --line: #383126;
+  --line-strong: #4d4232;
+  --accent: #b794e6;
+  --accent-strong: #c9abef;
+  --accent-soft: #2e2442;
+  --on-accent: #221436;
+  --gold: #d9a84e;
+  --gold-soft: #382c15;
+  --success: #5cc78e;
+  --success-soft: #173325;
+  --warning: #e3b959;
+  --warning-soft: #382c10;
+  --danger: #f08a82;
+  --danger-soft: #3d1c19;
+  --focus: #c9abef;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+  --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.5);
+  --scrim: rgb(0 0 0 / 0.6);
+}
+
+/* تفضيل النظام لما المستخدم ما اختارش بنفسه */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --bg: #171410;
+    --bg-subtle: #1e1a15;
+    --surface: #221e18;
+    --surface-raised: #29241d;
+    --surface-muted: #262119;
+    --ink: #f2ecdf;
+    --ink-soft: #d8cfbc;
+    --ink-muted: #a79b86;
+    --line: #383126;
+    --line-strong: #4d4232;
+    --accent: #b794e6;
+    --accent-strong: #c9abef;
+    --accent-soft: #2e2442;
+    --on-accent: #221436;
+    --gold: #d9a84e;
+    --gold-soft: #382c15;
+    --success: #5cc78e;
+    --success-soft: #173325;
+    --warning: #e3b959;
+    --warning-soft: #382c10;
+    --danger: #f08a82;
+    --danger-soft: #3d1c19;
+    --focus: #c9abef;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 8px 24px rgb(0 0 0 / 0.35);
+    --shadow-lg: 0 2px 4px rgb(0 0 0 / 0.35), 0 16px 40px rgb(0 0 0 / 0.5);
+    --scrim: rgb(0 0 0 / 0.6);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+  }
+}

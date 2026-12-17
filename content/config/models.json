@@ -1,0 +1,173 @@
+{
+  "version": 1,
+  "activeProviderFromEnv": "AI_PROVIDER",
+  "providers": {
+    "mock": {
+      "label": "وضع تجريبي",
+      "requiresApiKey": false,
+      "catalog": {
+        "mock-local": {
+          "label": "مولّد تجريبي محلي",
+          "modelId": "mock-local",
+          "pricingKey": "mock",
+          "supportsJson": true,
+          "note": "مش موديل حقيقي؛ نصوص ثابتة عليها علامة وضع تجريبي."
+        }
+      }
+    },
+    "openai-compatible": {
+      "label": "خدمة متوافقة مع صيغة OpenAI",
+      "requiresApiKey": true,
+      "catalog": {
+        "small": {
+          "label": "موديل اقتصادي مقترح",
+          "modelId": "gpt-4o-mini",
+          "pricingKey": "gpt-4o-mini",
+          "supportsJson": true,
+          "note": "مثال، بدّل modelId هنا فقط."
+        },
+        "strong": {
+          "label": "موديل أقوى مقترح",
+          "modelId": "gpt-4o",
+          "pricingKey": "gpt-4o",
+          "supportsJson": true,
+          "note": "مش هيُستخدم قبل اختيار موديل وموافقة تكلفة."
+        }
+      }
+    },
+    "gemini": {
+      "label": "Google Gemini (مفتاح المستخدم BYOK)",
+      "requiresApiKey": true,
+      "catalog": {
+        "flash": {
+          "label": "Gemini 3.8 Flash",
+          "modelId": "gemini-3.8-flash",
+          "pricingKey": "gemini-3.8-flash",
+          "supportsJson": true,
+          "note": "الموديل الافتراضي لمفاتيح المستخدمين."
+        },
+        "flash-3.6": {
+          "label": "Gemini 3.6 Flash",
+          "modelId": "gemini-3.6-flash",
+          "pricingKey": "gemini-3.6-flash",
+          "supportsJson": true
+        },
+        "flash-lite": {
+          "label": "Gemini 3.5 Flash-Lite",
+          "modelId": "gemini-3.5-flash-lite",
+          "pricingKey": "gemini-3.5-flash-lite",
+          "supportsJson": true
+        }
+      }
+    }
+  },
+  "steps": {
+    "understand_brainstorm": {
+      "label": "فهم الطلب + عصف ذهني",
+      "model": {
+        "mock": "mock-local",
+        "openai-compatible": "small",
+        "gemini": "flash"
+      },
+      "temperature": 0.4,
+      "maxOutputTokens": 1200,
+      "expectJson": true
+    },
+    "draft": {
+      "label": "كتابة 4 مسودات",
+      "model": {
+        "mock": "mock-local",
+        "openai-compatible": "strong",
+        "gemini": "flash"
+      },
+      "temperature": 0.9,
+      "maxOutputTokens": 2600,
+      "expectJson": true
+    },
+    "critique": {
+      "label": "تحرير صارم وتقييم المسودات",
+      "model": {
+        "mock": "mock-local",
+        "openai-compatible": "small",
+        "gemini": "flash"
+      },
+      "temperature": 0.1,
+      "maxOutputTokens": 1600,
+      "expectJson": true
+    },
+    "rewrite": {
+      "label": "إعادة كتابة أفضل مسودتين",
+      "model": {
+        "mock": "mock-local",
+        "openai-compatible": "strong",
+        "gemini": "flash"
+      },
+      "temperature": 0.8,
+      "maxOutputTokens": 2200,
+      "expectJson": true
+    },
+    "line_alternatives": {
+      "label": "3 بدائل لسطر واحد",
+      "model": {
+        "mock": "mock-local",
+        "openai-compatible": "small",
+        "gemini": "flash"
+      },
+      "temperature": 0.9,
+      "maxOutputTokens": 700,
+      "expectJson": true
+    },
+    "revise": {
+      "label": "تعديل النتيجة حسب طلب المستخدم",
+      "model": {
+        "mock": "mock-local",
+        "openai-compatible": "strong",
+        "gemini": "flash"
+      },
+      "temperature": 0.75,
+      "maxOutputTokens": 2200,
+      "expectJson": true
+    },
+    "taste_summary": {
+      "label": "تلخيص ذوق المستخدم",
+      "model": {
+        "mock": "mock-local",
+        "openai-compatible": "small",
+        "gemini": "flash"
+      },
+      "temperature": 0.2,
+      "maxOutputTokens": 300,
+      "expectJson": true
+    }
+  },
+  "modes": {
+    "full": {
+      "label": "جودة كاملة",
+      "drafts": 4,
+      "steps": [
+        "understand_brainstorm",
+        "draft",
+        "critique",
+        "rewrite"
+      ]
+    },
+    "fast": {
+      "label": "سريع",
+      "drafts": 2,
+      "steps": [
+        "understand_brainstorm",
+        "draft",
+        "rewrite"
+      ],
+      "note": "بيوفّر التكلفة، من غير محرر منفصل."
+    }
+  },
+  "retry": {
+    "maxAttempts": 2,
+    "retryOnInvalidJson": true,
+    "retryOnNetworkError": true
+  },
+  "runtime": {
+    "requestTimeoutMs": 60000
+  }
+}

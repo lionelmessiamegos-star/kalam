@@ -1,0 +1,192 @@
+{
+  "version": 1,
+  "formats": [
+    {
+      "id": "song",
+      "nameAr": "أغنية"
+    },
+    {
+      "id": "rap",
+      "nameAr": "راب"
+    },
+    {
+      "id": "hook",
+      "nameAr": "هوك فيديو"
+    },
+    {
+      "id": "caption",
+      "nameAr": "كابشن"
+    },
+    {
+      "id": "script",
+      "nameAr": "سكريبت فيديو"
+    },
+    {
+      "id": "ad",
+      "nameAr": "إعلان"
+    },
+    {
+      "id": "greeting",
+      "nameAr": "تهنئة"
+    },
+    {
+      "id": "poem",
+      "nameAr": "شعر"
+    }
+  ],
+  "dialects": [
+    {
+      "id": "egyptian",
+      "nameAr": "المصرية"
+    },
+    {
+      "id": "gulf",
+      "nameAr": "الخليجية"
+    },
+    {
+      "id": "levantine",
+      "nameAr": "الشامية"
+    },
+    {
+      "id": "maghrebi",
+      "nameAr": "المغاربية"
+    },
+    {
+      "id": "msa",
+      "nameAr": "الفصحى"
+    }
+  ],
+  "defaultDialect": "egyptian",
+  "lengths": [
+    {
+      "id": "short",
+      "nameAr": "قصير"
+    },
+    {
+      "id": "medium",
+      "nameAr": "متوسط"
+    },
+    {
+      "id": "long",
+      "nameAr": "طويل"
+    }
+  ],
+  "defaultLength": "medium",
+  "moods": [
+    {
+      "id": "sad",
+      "nameAr": "حزين"
+    },
+    {
+      "id": "warm",
+      "nameAr": "دافئ"
+    },
+    {
+      "id": "joyful",
+      "nameAr": "مبهج"
+    },
+    {
+      "id": "nostalgic",
+      "nameAr": "حنين"
+    },
+    {
+      "id": "proud",
+      "nameAr": "فخر"
+    },
+    {
+      "id": "funny",
+      "nameAr": "خفيف ومرح"
+    },
+    {
+      "id": "calm",
+      "nameAr": "هادئ"
+    },
+    {
+      "id": "angry",
+      "nameAr": "غاضب"
+    },
+    {
+      "id": "romantic",
+      "nameAr": "رومانسي"
+    },
+    {
+      "id": "energetic",
+      "nameAr": "حماسي"
+    }
+  ],
+  "audiences": [
+    {
+      "id": "general",
+      "nameAr": "عام"
+    },
+    {
+      "id": "teens",
+      "nameAr": "مراهقين"
+    },
+    {
+      "id": "youth",
+      "nameAr": "شباب"
+    },
+    {
+      "id": "adults",
+      "nameAr": "ناضجين"
+    },
+    {
+      "id": "seniors",
+      "nameAr": "كبار"
+    }
+  ],
+  "defaultAudience": "general",
+  "revisions": [
+    {
+      "id": "sadder",
+      "nameAr": "أحزن",
+      "instruction": "اجعل النبرة أحزن وأعمق، بالصور والتفاصيل لا بإعلان الحزن، ودون مبالغة في الدراما."
+    },
+    {
+      "id": "warmer",
+      "nameAr": "أدفأ",
+      "instruction": "اجعل النبرة أدفأ وأقرب، بتفاصيل صغيرة صادقة."
+    },
+    {
+      "id": "funnier",
+      "nameAr": "أخف ظلًا",
+      "instruction": "اجعل النص أخف ظلًا وأكثر مرحًا، بطرافة طبيعية تنبع من الموقف، ودون سخرية جارحة."
+    },
+    {
+      "id": "streetier",
+      "nameAr": "أكتر شارع",
+      "instruction": "قرّب اللغة من كلام الشارع اليومي بهذه اللهجة، بسلانج قليل يناسب عمر المتكلم، ودون حشد ودون كلمات لست متأكدًا أنها تُقال فعلًا."
+    },
+    {
+      "id": "simpler",
+      "nameAr": "أبسط",
+      "instruction": "بسّط اللغة والصور: كلمات أبسط وجمل أقصر وفكرة أوضح."
+    },
+    {
+      "id": "shorter",
+      "nameAr": "أقصر",
+      "instruction": "قصّر النص إلى نحو ثلثيه مع الحفاظ على أقوى الصور وعلى القافية والبنية."
+    },
+    {
+      "id": "longer",
+      "nameAr": "أطول",
+      "instruction": "وسّع النص بنحو الثلث بتفاصيل وصور جديدة، لا بتكرار ولا حشو."
+    },
+    {
+      "id": "bolder",
+      "nameAr": "أجرأ",
+      "instruction": "اجعل الفكرة والصورة والنبرة أجرأ وأكثر مباشرة، دون شتائم صريحة ودون إساءة لأحد."
+    },
+    {
+      "id": "softer",
+      "nameAr": "أهدأ",
+      "instruction": "اجعل النبرة أهدأ وألطف وأقل حدة."
+    },
+    {
+      "id": "more_visual",
+      "nameAr": "أكتر صور",
+      "instruction": "اجعل النص أغنى بالصور الحسية الملموسة، وقلّل الكلام المجرد والمباشر."
+    }
+  ]
+}

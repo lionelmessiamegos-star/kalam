@@ -1,0 +1,20 @@
+# كلام على Render — خطة مجانية (Blueprint)
+# ملحوظة: الخطة المجانية مفيهاش قرص دائم، فالقاعدة SQLite على /tmp
+# وبياناتها (الحسابات/الأعمال/مفاتيح BYOK) بتتصفر مع النوم/إعادة النشر.
+# دي نسخة تجربة. للإنتاج الحقيقي: قرص دائم مدفوع أو قاعدة خارجية.
+services:
+  - type: web
+    name: kalam
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: AI_PROVIDER
+        value: mock
+      - key: DATABASE_PATH
+        value: /tmp/kalam.db
+      - key: TRUST_PROXY
+        value: "1"
+      - key: BYOK_ENCRYPTION_KEY
+        generateValue: true

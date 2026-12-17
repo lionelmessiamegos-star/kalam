@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "approved": false,
+  "windowHours": 24,
+  "countedStatuses": [
+    "ok"
+  ],
+  "roles": {
+    "user": {
+      "write": 20,
+      "line_alternatives": 60,
+      "revise": 40,
+      "costUsd": 1.0
+    },
+    "admin": {
+      "write": 200,
+      "line_alternatives": 600,
+      "revise": 400,
+      "costUsd": 10.0
+    }
+  },
+  "global": {
+    "costUsd": 25.0
+  }
+}

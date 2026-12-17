@@ -1,0 +1,43 @@
+# المكتبات (بتتنزل من npm install)
+node_modules/
+
+# ملفات البناء والتشغيل
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# أسرار: ممنوع تترفع أبدًا
+.env
+.env.*
+!.env.example
+
+# قاعدة البيانات والبيانات المحلية (فيها بيانات المستخدمين)
+data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# نسخ احتياطية
+backups/
+
+# سجلات
+*.log
+npm-debug.log*
+
+# ملفات الأنظمة والمحررات
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# اختبارات وتغطية
+coverage/
+
+# منصات النشر
+.vercel/
+
+screenshot-*.png

@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "currency": "USD",
+  "unit": "per_1M_tokens",
+  "verified": false,
+  "note": "الأرقام دي تقديرية من معلومات ممكن تكون قديمة. لازم صاحب المشروع يراجعها من صفحة أسعار المزوّد قبل الاعتماد عليها.",
+  "models": {
+    "mock": {
+      "input": 0,
+      "output": 0
+    },
+    "gpt-4o-mini": {
+      "input": 0.15,
+      "output": 0.6
+    },
+    "gpt-4o": {
+      "input": 2.5,
+      "output": 10
+    },
+    "gemini-3.8-flash": {
+      "input": 1.5,
+      "output": 7.5
+    },
+    "gemini-3.6-flash": {
+      "input": 1.5,
+      "output": 7.5
+    },
+    "gemini-3.5-flash-lite": {
+      "input": 0.3,
+      "output": 2.5
+    }
+  },
+  "fallbackForUnknownModel": {
+    "input": 5,
+    "output": 15,
+    "note": "سعر احتياطي مرتفع عن قصد لأي موديل مش مكتوب فوق، عشان التكلفة متظهرش أقل من الحقيقة."
+  },
+  "typicalRequest": {
+    "inputTokens": 18000,
+    "outputTokens": 5500,
+    "note": "تقدير مبدئي من الخطة. هيتبدل بقياس فعلي في مرحلة 4."
+  }
+}
